@@ -74,7 +74,13 @@ export function CatalogBrowser({ products, department }: { products: Product[]; 
 
   return (
     <>
-      <section className="wrap page-head">
+      {cat?.scene && (
+        <div className="cat-scene" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img key={cat.scene} src={cat.scene} alt="" />
+        </div>
+      )}
+      <section className={`wrap page-head${cat?.scene ? ' has-scene' : ''}`}>
         <span className="mono eyebrow">{department.sector} · {department.label.toUpperCase()}{cat ? ` · ${cat.label.toUpperCase()}` : ''}</span>
         <h1 className="display page-title">{cat ? cat.label : department.title}</h1>
         <p className="lead">{cat ? cat.line : department.intro}</p>

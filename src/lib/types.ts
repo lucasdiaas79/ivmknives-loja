@@ -8,6 +8,7 @@ export type Product = {
   category: string;
   price: number | null;
   image: string;
+  gallery: string[];
   description: string;
   summary: string[];
   ficha: [string, string][];
@@ -15,7 +16,7 @@ export type Product = {
   featured: boolean;
 };
 
-export type Category = { slug: string; label: string; line: string; empty?: string };
+export type Category = { slug: string; label: string; line: string; empty?: string; scene?: string };
 export type Department = { slug: DepartmentSlug; label: string; title: string; sector: string; intro: string; categories: Category[] };
 
 export const DEPARTMENTS: Department[] = [
@@ -23,22 +24,22 @@ export const DEPARTMENTS: Department[] = [
     slug: 'facas', label: 'Facas', title: 'Facas', sector: 'SECTOR 01',
     intro: 'Facas artesanais para cada missão: do bolso ao mato, da coleção à cozinha.',
     categories: [
-      { slug: 'edc', label: 'EDC', line: 'No bolso ou no cinto, todo dia.' },
-      { slug: 'taticas', label: 'Táticas', line: 'Prontas para qualquer missão.' },
-      { slug: 'bushcraft-outdoor', label: 'Bushcraft & Outdoor', line: 'Para o mato, a trilha e o acampamento.' },
-      { slug: 'classicas', label: 'Clássicas', line: 'Formas tradicionais, acabamento de coleção.' },
-      { slug: 'machados', label: 'Machados', line: 'Força para rachar, cortar e abrir caminho.' },
-      { slug: 'churrasco-cozinha', label: 'Churrasco & Cozinha', line: 'Corte preciso para a brasa e a cozinha.', empty: 'A linha de churrasco e cozinha está em produção na oficina. Em breve no arsenal.' },
-      { slug: 'laminas-longas', label: 'Lâminas Longas', line: 'Alcance e peso para trabalho pesado.' },
-      { slug: 'sob-encomenda', label: 'Facas Sob Encomenda', line: 'Projetos exclusivos, desenhados com você.', empty: 'Cada faca sob encomenda nasce de um projeto único: formato, aço, cabo e bainha definidos com você, direto com o fabricante.' },
+      { slug: 'edc', scene: '/cenarios/edc.webp', label: 'EDC', line: 'No bolso ou no cinto, todo dia.' },
+      { slug: 'taticas', scene: '/cenarios/taticas.webp', label: 'Táticas', line: 'Prontas para qualquer missão.' },
+      { slug: 'bushcraft-outdoor', scene: '/cenarios/bushcraft.webp', label: 'Bushcraft & Outdoor', line: 'Para o mato, a trilha e o acampamento.', empty: 'A linha bushcraft está sendo forjada na oficina. Em breve no arsenal.' },
+      { slug: 'classicas', scene: '/cenarios/classicas.webp', label: 'Clássicas', line: 'Formas tradicionais, acabamento de coleção.', empty: 'Os modelos clássicos estão em produção na oficina. Em breve no arsenal.' },
+      { slug: 'machados', scene: '/cenarios/machados.webp', label: 'Machados', line: 'Força para rachar, cortar e abrir caminho.', empty: 'Os machados estão em produção na oficina. Em breve no arsenal.' },
+      { slug: 'churrasco-cozinha', scene: '/cenarios/churrasco.webp', label: 'Churrasco & Cozinha', line: 'Corte preciso para a brasa e a cozinha.', empty: 'A linha de churrasco e cozinha está em produção na oficina. Em breve no arsenal.' },
+      { slug: 'laminas-longas', scene: '/cenarios/laminas-longas.webp', label: 'Lâminas Longas', line: 'Alcance e peso para trabalho pesado.', empty: 'As lâminas longas estão em produção na oficina. Em breve no arsenal.' },
+      { slug: 'sob-encomenda', scene: '/cenarios/sob-encomenda.webp', label: 'Facas Sob Encomenda', line: 'Projetos exclusivos, desenhados com você.', empty: 'Cada faca sob encomenda nasce de um projeto único: formato, aço, cabo e bainha definidos com você, direto com o fabricante.' },
     ],
   },
   {
     slug: 'bainhas', label: 'Bainhas', title: 'Bainhas', sector: 'SECTOR 02',
     intro: 'Bainhas moldadas sob medida para cada faca, em Kydex ou couro.',
     categories: [
-      { slug: 'kydex', label: 'Kydex', line: 'Leves, à prova d’água e com retenção firme.' },
-      { slug: 'couro', label: 'Couro', line: 'Couro legítimo, costura à mão e visual clássico.' },
+      { slug: 'kydex', scene: '/cenarios/bainhas.webp', label: 'Kydex', line: 'Leves, à prova d’água e com retenção firme.' },
+      { slug: 'couro', scene: '/cenarios/bainhas.webp', label: 'Couro', line: 'Couro legítimo, costura à mão e visual clássico.' },
     ],
   },
   {

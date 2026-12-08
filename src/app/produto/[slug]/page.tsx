@@ -1,3 +1,4 @@
+import { Gallery } from '@/components/Gallery';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -38,11 +39,7 @@ export default async function ProductPage({ params }: Params) {
           <span aria-current="page">{p.name}</span>
         </nav>
         <div className="detail-grid">
-          <div className="card detail-media ph in1">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.image} alt={`${p.name}, IVM Facas Custom`} width={800} height={1000} />
-            <span className="code mono">{p.code}</span>
-          </div>
+          <Gallery images={p.gallery} alt={`${p.name}, IVM Facas Custom`} code={p.code} />
           <div className="detail-info in2">
             <span className="chip-inline mono"><Diamond />{p.category}</span>
             <h1 className="display detail-title">{p.name}</h1>

@@ -5,7 +5,7 @@ export type { Product } from './types';
 
 type RawItem = {
   codigo: string; slug: string; nome: string; departamento: DepartmentSlug; categoria: string; preco: number | null;
-  foto: string; descricao: string; destaque: boolean; resumo: string[]; ficha: [string, string][]; esgotado?: boolean;
+  foto: string; descricao: string; destaque: boolean; resumo: string[]; ficha: [string, string][]; esgotado?: boolean; galeria?: string[];
 };
 
 // Versão de apresentação: catálogo lido de um arquivo local.
@@ -19,6 +19,7 @@ export async function getProducts(department?: DepartmentSlug): Promise<Product[
     category: r.categoria,
     price: r.preco,
     image: '/' + r.foto,
+    gallery: (r.galeria ?? [r.foto]).map((f) => '/' + f),
     description: r.descricao,
     summary: r.resumo,
     ficha: r.ficha,
